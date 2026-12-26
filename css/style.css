@@ -737,6 +737,7 @@ body.has-dark-hero .site-header { border-bottom-color: transparent; box-shadow: 
 .wall {
   position: relative; z-index: 1; overflow: hidden;
   display: grid; grid-template-columns: repeat(120, minmax(0, 1fr)); grid-auto-rows: var(--row, clamp(200px, 16.5vw, 330px));
+  grid-template-rows: var(--rows, none);
 }
 .wall img {
   --l: var(--b); --t: var(--b);
@@ -772,7 +773,7 @@ body.has-dark-hero .site-header { border-bottom-color: transparent; box-shadow: 
   .page-hero-wall { --b: 22px; }
   .page-hero-wall.soft { --b: 32px; }
   .wall-text h1 { white-space: normal; }
-  .wall { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: var(--phone-row, 46vw); }
+  .wall { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: var(--phone-row, 46vw); grid-template-rows: none; }
   .wall img, .wall img.c0 { --l: var(--b); order: var(--po); grid-column: auto / span var(--ps); grid-row: auto; }
   .wall img.p0 { --l: 0px; }
   .wall img.r0 { margin-top: calc(-1 * var(--t)); height: calc(100% + var(--t)); }
