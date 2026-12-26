@@ -45,7 +45,7 @@ def center_parts():
     page = (SITE / "teaching.html").read_text(encoding="utf-8")
     header = re.search(r'<header class="site-header">.*?</header>', page, re.S).group(0)
     footer = re.search(r'<footer class="site-footer">.*?</footer>', page, re.S).group(0)
-    header = sub(r'<li class="nav-item has-dropdown">(?=\s*<button[^>]*>Teaching<)',
+    header = sub(r'<li class="nav-item has-dropdown">(?=\s*<a[^>]*>Teaching<)',
                  '<li class="nav-item has-dropdown is-active">', header, "teaching.html")
     footer = sub(r"All rights reserved\.", f"Course materials are licensed under {CC} unless a page states otherwise.",
                  footer, "teaching.html")
@@ -111,7 +111,7 @@ def convert_page(html, rel, header, footer, version):
                lambda m: f'<div class="site-foot">{m.group(1)}</div>\n{relink(footer, root)}', html, where)
     html = sub(r'\s*<div class="foot-org">.*?</div>', "", html, where)
     html = html.replace('aria-label="Footer"', 'aria-label="Course pages"')
-    html = sub(r"</body>", f'<script src="{root}js/main.js"></script>\n</body>', html, where)
+    html = sub(r"</body>", f'<script src="{root}js/main.js?v=2"></script>\n</body>', html, where)
 
     # The typefaces of these pages differ from those of the OER pages.
     if rel.name == "about.html":

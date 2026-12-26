@@ -24,8 +24,12 @@
     const btn = item.querySelector(':scope > .nav-link');
     if (!btn) return;
     btn.addEventListener('click', function (e) {
-      e.preventDefault();
       const isOpen = item.classList.contains('is-open');
+      // A menu title that is a link opens its page. Without a mouse, or in the
+      // mobile menu, the first tap shows the submenu and the second opens the page.
+      const tapFirst = window.matchMedia('(hover: none), (max-width: 760px)').matches;
+      if (btn.matches('a[href]') && (isOpen || !tapFirst)) return;
+      e.preventDefault();
       items.forEach(function (i) {
         i.classList.remove('is-open');
         const b = i.querySelector(':scope > .nav-link');
@@ -35,6 +39,15 @@
         item.classList.add('is-open');
         btn.setAttribute('aria-expanded', 'true');
       }
+    });
+  });
+
+  // Close the menu after a submenu link is chosen, also when it stays on the same page
+  header.querySelectorAll('.dropdown a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      items.forEach(function (i) { i.classList.remove('is-open'); });
+      if (nav) nav.classList.remove('is-open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
     });
   });
 

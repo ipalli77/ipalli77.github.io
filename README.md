@@ -18,7 +18,7 @@ Open `index.html` in a browser, or serve the folder with any static server:
     contact.html        Contact form placeholder, address, map placeholder
     css/style.css       All styling; colors and fonts are CSS variables at the top of the file
     css/oer.css         Style of the course pages in oer/, on top of style.css
-    oer/                Open Course Materials, linked from the Teaching menu. Built by
+    oer/                Open Course Materials, linked from the Teaching page. Built by
                         tools/build_oer.py, so do not edit the files in this folder
     tools/build_oer.py  Builds oer/ from the OER folder, which it only reads
     js/main.js          Mobile menu, dropdown toggles, current-page highlighting
