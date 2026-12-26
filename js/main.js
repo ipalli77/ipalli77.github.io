@@ -27,7 +27,7 @@
       const isOpen = item.classList.contains('is-open');
       // A menu title that is a link opens its page. Without a mouse, or in the
       // mobile menu, the first tap shows the submenu and the second opens the page.
-      const tapFirst = window.matchMedia('(hover: none), (max-width: 760px)').matches;
+      const tapFirst = window.matchMedia('(hover: none), (max-width: 1000px)').matches;
       if (btn.matches('a[href]') && (isOpen || !tapFirst)) return;
       e.preventDefault();
       items.forEach(function (i) {

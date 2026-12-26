@@ -111,7 +111,7 @@ def convert_page(html, rel, header, footer, version):
                lambda m: f'<div class="site-foot">{m.group(1)}</div>\n{relink(footer, root)}', html, where)
     html = sub(r'\s*<div class="foot-org">.*?</div>', "", html, where)
     html = html.replace('aria-label="Footer"', 'aria-label="Course pages"')
-    html = sub(r"</body>", f'<script src="{root}js/main.js?v=2"></script>\n</body>', html, where)
+    html = sub(r"</body>", f'<script src="{root}js/main.js?v=3"></script>\n</body>', html, where)
 
     # The typefaces of these pages differ from those of the OER pages.
     if rel.name == "about.html":

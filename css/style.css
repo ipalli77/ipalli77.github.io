@@ -459,19 +459,13 @@ a.card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: v
   .brand-name { font-size: 0.98rem; }
 }
 
-@media (max-width: 960px) {
-  .grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .grid-3 { grid-template-columns: repeat(2, 1fr); }
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  .hero .container { grid-template-columns: 1fr; }
-  .hero-art { max-width: 520px; }
-  .split { grid-template-columns: 1fr; }
-  .aside { position: static; }
+@media (max-width: 1180px) {
+  /* The submenu near the right edge opens to the left, so that it stays on the screen */
+  .nav-item:nth-last-child(2) > .dropdown { left: auto; right: 0; }
 }
 
-@media (max-width: 760px) {
-  :root { --header-h: 64px; }
+/* The menu button replaces the menu. js/main.js uses the same width. */
+@media (max-width: 1000px) {
   .nav-toggle { display: inline-flex; }
   .site-nav {
     position: absolute; top: var(--header-h); left: 0; right: 0;
@@ -491,6 +485,21 @@ a.card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: v
   .nav-item.is-open > .dropdown { display: block; }
   .nav-item:hover > .dropdown { display: none; }
   .nav-item.is-open:hover > .dropdown { display: block; }
+}
+
+@media (max-width: 960px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .hero .container { grid-template-columns: 1fr; }
+  .hero-art { max-width: 520px; }
+  .split { grid-template-columns: 1fr; }
+  .aside { position: static; }
+}
+
+@media (max-width: 760px) {
+  :root { --header-h: 64px; }
   .hero { padding: 56px 0 48px; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }
