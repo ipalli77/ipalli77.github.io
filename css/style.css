@@ -615,3 +615,25 @@ body.has-dark-hero .site-header { border-bottom-color: transparent; box-shadow: 
   .hero-dark .photo-note { display: none; }
   .page-hero-dark { padding: 64px 0 40px; }
 }
+
+/* A photo in a dark hero or page header. The left side is darkened behind the text.
+   --hero-pos sets the part of the photo that stays in view. The path of the photo is
+   relative to this stylesheet, for example url('../images/home-lab.jpg'). */
+.has-photo {
+  background-image:
+    linear-gradient(90deg, rgba(8,13,26,0.92) 0%, rgba(8,13,26,0.74) 45%, rgba(8,13,26,0.18) 100%),
+    var(--hero-img);
+  background-size: cover;
+  background-position: center, var(--hero-pos, center);
+}
+.has-photo::before, .has-photo::after { content: none; }
+@media (max-width: 760px) {
+  .has-photo {
+    background-image: linear-gradient(180deg, rgba(8,13,26,0.62) 0%, rgba(8,13,26,0.86) 100%), var(--hero-img);
+  }
+}
+
+/* A photo beside the title of a light page header */
+.page-hero-split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+.page-hero-split img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+@media (max-width: 760px) { .page-hero-split { grid-template-columns: 1fr; gap: 24px; } }

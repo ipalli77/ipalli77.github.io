@@ -60,13 +60,13 @@ After running `tools/build_oer.py`, commit and push both repositories.
 ## Dark hero and dark page headers (hybrid theme)
 
 The home hero and the Research and Facilities page headers are dark, image-led
-sections; every other page stays light. To add a photo, edit the `style`
-attribute on the section and point `--hero-img` at an image in `images/`:
+sections; every other page stays light. To add a photo, put it in `images/`, add the
+`has-photo` class and set two properties on the section. The path is relative to
+`css/style.css`, and `--hero-pos` sets the part of the photo that stays in view:
 
-    <section class="hero hero-dark" style="--hero-img: url('images/hero.jpg')">
-    <section class="page-hero page-hero-dark" style="--hero-img: url('images/research-header.jpg')">
+    <section class="hero hero-dark has-photo" style="--hero-img: url('../images/home-lab.jpg'); --hero-pos: 50% 35%">
 
-Then delete the `<span class="photo-note">` placeholder line in that section.
-Without an image, a dark gradient with a faint starfield is shown.
+A wide photo of about 2400 by 1350 pixels is sharpest. Remove its location data first, because
+the images are public. Without a photo, a dark gradient is shown.
 To make any other page's header dark, add the `page-hero-dark` class to its
 `<section class="page-hero">`.
