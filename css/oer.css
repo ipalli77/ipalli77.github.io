@@ -1,0 +1,266 @@
+/* ==========================================================================
+   Open Course Materials — style of the pages in oer/
+   Loaded after style.css and after the stylesheet of the course. It maps the
+   colors and typefaces of the course pages to the variables in style.css.
+   ========================================================================== */
+
+:root {
+  --oer-ink: var(--ink);
+  --oer-muted: #5c6475;
+  --oer-teal: var(--sky-deep);
+  --oer-teal-deep: #345d82;
+  --oer-rule: var(--line);
+  --oer-panel: #ffffff;
+  --oer-amber: var(--sand);
+  --oer-paper: var(--paper);
+  --oer-mist: #eef3f9;
+  --oer-mist-line: var(--line);
+  --oer-tint: #ffffff;
+  --oer-tint-hover: var(--sky-pale);
+  --oer-foot: #ffffff;
+  --oer-foot-ink: var(--navy-soft);
+  --oer-serif: var(--font-body);
+  --oer-label: var(--font-body);
+  --oer-gutter: var(--gutter);
+
+  /* Read by the simulation scripts for the text drawn on a canvas. The narrow
+     typeface is the one the drawings were laid out with. */
+  --label: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+  --serif: "Literata", Georgia, serif;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+body { font-size: 16px; line-height: 1.65; background: var(--mist); overflow-x: clip; }
+strong, b { font-weight: 600; }
+h1, h2, h3, h4 { font-family: var(--font-head); color: var(--navy); }
+main { font-size: 1.03rem; line-height: 1.7; }
+main a { color: var(--sky-deep); }
+main p a, main li a, main td a { text-decoration: underline; text-decoration-thickness: 1px; }
+.skip { z-index: 200; }
+:focus-visible { outline-color: var(--sky-deep); }
+
+/* Keep the header and footer of the center as they are on its other pages */
+.site-header a.brand:hover { color: var(--navy); }
+.site-header .nav-link:hover { color: var(--navy); }
+.site-footer h4 { margin-top: 0; font-weight: 600; }
+.site-footer a:hover { color: var(--ink); text-decoration-thickness: 1px; }
+
+/* --------------------------------------------------------------------------
+   Course bar
+   -------------------------------------------------------------------------- */
+.site-head { background: #fff; border-bottom: 1px solid var(--line); }
+.site-head-inner {
+  max-width: var(--max-w); padding-top: 18px; padding-bottom: 14px;
+  flex-flow: column nowrap; align-items: stretch; gap: 12px;
+}
+.course-brand { gap: 2px; }
+.course-crumbs { margin: 0; font-size: 0.82rem; color: var(--muted); }
+.course-crumbs a { color: var(--sky-deep); }
+.course-crumbs a:hover { text-decoration: underline; }
+.brand-title { font-family: var(--font-head); font-size: 1.35rem; color: var(--navy); }
+.brand-title:hover { color: var(--sky-deep); }
+.course-site-nav ul { gap: 4px; margin: 0 -10px; }
+.course-site-nav a { padding: 5px 10px; border-radius: 8px; font-size: 0.86rem; color: var(--navy-soft); }
+.course-site-nav a:hover { background: var(--sky-pale); color: var(--navy); }
+.course-site-nav a[aria-current] { background: var(--sky-pale); color: var(--sky-deep); font-weight: 600; }
+.course-site-nav a.nav-pdf { margin-left: 6px; border-color: var(--line); border-radius: 999px; color: var(--navy); }
+.course-site-nav a.nav-pdf:hover { background: #fff; border-color: var(--sky); color: var(--sky-deep); }
+
+@media (max-width: 760px) {
+  .course-site-nav ul { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--gutter)); padding: 0 calc(var(--gutter) - 10px) 4px; }
+  .course-site-nav li { flex: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Layout and chapter menu
+   -------------------------------------------------------------------------- */
+.layout { max-width: var(--max-w); }
+.layout-landing main { max-width: none; }
+section[id], .toc > li { scroll-margin-top: 0; }
+
+.chapter-nav { font-size: 0.92rem; }
+.cn-label { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+.cn-title { font-family: var(--font-head); font-size: 1.2rem; color: var(--navy); }
+.cn-pages a { padding: 7px 12px; border-radius: 8px; background: transparent; border-color: transparent; color: var(--navy-soft); }
+.cn-pages a:hover { background: var(--sky-pale); border-color: transparent; }
+.cn-pages a[aria-current="page"] { background: var(--sky-pale); border-color: transparent; color: var(--sky-deep); font-weight: 600; }
+.cn-sections { font-size: 0.86rem; }
+.cn-sections li a:has(.sn) { display: flex; }
+.cn-sections .sn { flex: none; min-width: 2.4em; }
+.cn-sections summary { color: var(--navy); }
+.cn-sections a[aria-current] { background: transparent; color: var(--navy); }
+@media (min-width: 64em) {
+  .chapter-nav { margin-left: -12px; padding-left: 12px; top: var(--header-h); max-height: calc(100vh - var(--header-h)); }
+  .cn-pages { margin-left: -12px; }
+  .cn-pages li { margin: 0 0 2px; }
+}
+@media (max-width: 63.99em) {
+  .cn-pages a { background: #fff; border-color: var(--line); }
+}
+
+/* --------------------------------------------------------------------------
+   Headings and page heads
+   -------------------------------------------------------------------------- */
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: 0; }
+main h2 { font-size: 1.7rem; }
+main h3 { font-size: 1.25rem; }
+main h4 { font-size: 1.05rem; }
+.sec-num { color: var(--sky-deep); }
+.chapter-label { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--sky-deep); }
+.chapter-label a { text-decoration: none; }
+.lede { font-size: 1.12rem; color: var(--oer-muted); }
+
+.chapter-opener { padding-bottom: 1.4rem; align-items: center; }
+.chapter-opener::after { height: 0; border-top: 1px solid var(--line); background: none; }
+.chapter-num { font-family: var(--font-head); font-size: clamp(3.6rem, 9vw, 5.2rem); line-height: 0.9; color: var(--sky); }
+.chapter-opener h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.12; }
+
+/* Page head of the landing page and the course home pages, across the window */
+.course-hero { padding: 48px 0 40px; margin: -2.5rem 0 2.5rem; }
+.course-hero::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw;
+  background: linear-gradient(180deg, #ffffff 0%, var(--mist) 100%); border-bottom: 1px solid var(--line);
+}
+.layout-home .course-hero::before { left: calc(min(100vw, var(--max-w)) / 2 - var(--gutter)); }
+.course-hero::after { content: none; }
+.course-hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; letter-spacing: 0; max-width: none; }
+.course-hero .subtitle,
+.course-hero .hero-sub + .subtitle { font-size: 1.15rem; line-height: 1.6; color: var(--oer-muted); margin: 0.5rem 0 1rem; max-width: 62ch; }
+.course-hero .hero-sub { margin: 0.35rem 0 0; font-family: var(--font-head); font-size: 1.3rem; color: var(--sky-deep); }
+.course-hero .byline { font-size: 1rem; color: var(--navy); }
+.course-hero .publisher { font-size: 0.92rem; color: var(--oer-muted); font-weight: 400; }
+
+.course-hero .eyebrow { margin: 0 0 0.6rem; }
+.course-hero .eyebrow a { text-decoration: none; }
+.course-hero .eyebrow a:hover { text-decoration: underline; }
+.hero-links { margin-top: 1.4rem; }
+
+/* --------------------------------------------------------------------------
+   Cards: courses, problems, notes, tables of contents
+   -------------------------------------------------------------------------- */
+.course, .course.ready, .example, .sim, .sims-filter, .sim-card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(31, 42, 68, 0.03);
+}
+.course-grid { gap: 24px; }
+.course { padding: 24px; }
+.course-icon, .course.ready .course-icon { width: 3.5rem; height: 3.5rem; padding: 9px; border-radius: 10px; background: var(--sky-pale); color: var(--sky-deep); }
+.course.prep .course-icon { background: var(--mist); color: var(--muted); }
+.course-body h3 { font-size: 1.25rem; }
+.course-body h3 a { color: var(--navy); text-decoration: none; }
+.course-body h3 a:hover { color: var(--sky-deep); text-decoration: underline; }
+.course.prep h3 { color: var(--navy-soft); }
+.course-code { font-size: 0.82rem !important; }
+.course-body p { font-size: 0.95rem; }
+.course-body .course-status { font-size: 0.85rem; }
+
+@media (max-width: 30em) { .course .course-icon, .course.ready .course-icon { width: 2.75rem; height: 2.75rem; padding: 7px; } }
+
+/* Links drawn as buttons */
+.course-links a, .toc-links a, .toc-inline a, .pager a, details.answers > summary, .sims-clear, .sims-chip {
+  border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--navy);
+  font-family: var(--font-body); font-weight: 500; text-decoration: none;
+}
+.course-links a { padding: 7px 14px; font-size: 0.85rem; font-weight: 600; }
+.toc-links a { padding: 4px 11px; font-size: 0.82rem; }
+.course-links a:hover, .toc-links a:hover, .toc-inline a:hover, .pager a:hover, details.answers > summary:hover, .sims-clear:hover, .sims-chip:hover {
+  background: #fff; border-color: var(--sky); color: var(--sky-deep);
+}
+.course-links li:first-child a { background: var(--navy); border-color: var(--navy); color: #fff; }
+.course-links li:first-child a:hover { background: var(--navy-soft); color: #fff; }
+
+.toc { border-top: 1px solid var(--line); }
+.toc-num { font-family: var(--font-head); font-size: 2rem; }
+.toc h3, .toc h4 { font-size: 1.15rem; }
+.toc .ready h3 a, .toc .ready h4 a { color: var(--navy); text-decoration: none; }
+.toc .ready h3 a:hover, .toc .ready h4 a:hover { color: var(--sky-deep); text-decoration: underline; }
+.toc-body p { font-size: 0.95rem; }
+.toc-status { font-size: 0.82rem; }
+.toc-part-num { font-family: var(--font-body); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+.example { padding: 24px clamp(1rem, 3vw, 28px); }
+.ex-num, .p-num { font-family: var(--font-body); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 0.25rem; }
+.concept { border-left-width: 3px; border-radius: 0 var(--radius) var(--radius) 0; background: #fef8f4; }
+.concept > h3, .concept > h4 { font-family: var(--font-head); font-size: 1.12rem; }
+.concept-tag { background: var(--sand-pale); color: #b8451a; border-radius: 999px; padding: 0.12em 0.7em; font-family: var(--font-body); font-size: 0.7em; }
+.idea > h3 { border-top-color: #f6cdb8; }
+.idea .widget, .widget { background: #fff; border-color: var(--line); border-radius: var(--radius); }
+.widget-tag { background: var(--sky-pale); color: var(--sky-deep); border-radius: 999px; padding: 0.12em 0.7em; }
+.widget-head { font-size: 0.98rem; }
+.widget-note, .widget-read { font-size: 0.92rem; }
+.widget-read { background: var(--mist); }
+.notice, .edition { background: var(--sky-pale); border-left: 3px solid var(--sky); border-radius: 0 var(--radius) var(--radius) 0; }
+.objectives { border-left-width: 3px; }
+.tool-link { background: #fff; border-left: 3px solid var(--sky); border-radius: 0 var(--radius) var(--radius) 0; }
+blockquote.attrib { border-left: 3px solid var(--sky); border-radius: 0 var(--radius) var(--radius) 0; }
+
+details.answers > summary { font-size: 0.88rem; padding: 5px 14px; }
+details.answers[open] > *:not(summary) { border: 1px solid var(--line); border-radius: var(--radius); }
+.pager { border-top: 1px solid var(--line); font-size: 0.98rem; }
+.pager a { padding: 10px 20px; border-radius: var(--radius); font-weight: 600; }
+.pager a span { font-size: 0.8rem; }
+
+/* Tables, figures and forms */
+.fig figcaption, table caption { font-size: 0.9rem; font-weight: 400; }
+.fig figcaption i, table caption i { font-size: 1em; }
+table { font-size: 0.93rem; }
+thead th { font-size: 0.9rem; color: var(--navy); border-bottom: 1px solid var(--navy-soft); }
+.group-ref, .sim-hint, .sim-all { font-size: 0.93rem; }
+.calc legend { font-family: var(--font-head); color: var(--navy); }
+.calc-arr label { border-radius: 8px; font-size: 0.92rem; }
+.field label, .field-pair label, .calc-note, .calc-out dt { font-size: 0.92rem; }
+.calc-figure { border: 1px solid var(--line); border-radius: var(--radius); }
+input[type="number"], .field select, .calc-wide input[type="text"], .calc-vars input, .calc-wide textarea,
+.sim-select select, .sims-tools select { border-radius: 8px; }
+
+/* Let a long equation scroll inside its list on a narrow screen */
+@media (max-width: 40em) { main p:has(mjx-container), main ol, main ul, details.answers[open] > *:not(summary) { overflow-x: auto; overflow-y: hidden; } }
+
+/* --------------------------------------------------------------------------
+   Simulations
+   -------------------------------------------------------------------------- */
+.sim { overflow: hidden; }
+.sim-screens button, .sim-ctl legend { font-size: 0.95rem; }
+.sim-panel { font-size: 0.9rem; }
+.sim-scene { background: linear-gradient(#fbfcfe, #eef3f9); }
+.sim-action, .sim-buttons button, .sim-presets button, .sim-bar button { font-size: 0.86rem; border-radius: 999px; }
+.sim-presets button, .sim-bar button { border-color: var(--line); }
+.sim-presets button:hover, .sim-bar button:hover { border-color: var(--sky); }
+.sim-action, .sim-buttons button, .sim-bar .sim-play { background: var(--navy); border-color: var(--navy); color: #fff; }
+.sim-action:hover, .sim-buttons button:hover, .sim-bar .sim-play:hover { background: var(--navy-soft); color: #fff; }
+.sim-radio label { border-radius: 8px; }
+.sim-speed, .sim-status { font-size: 0.86rem; }
+
+.sims-filter summary { font-family: var(--font-head); color: var(--navy); }
+.sims-fs legend, .sims-count { font-size: 0.98rem; }
+.sims-filter label, .sims-tools label { font-size: 0.9rem; }
+.sims-tools select, .sims-view button { font-size: 0.88rem; }
+.sims-view button { border-color: var(--line); }
+.sims-view button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); }
+.sims-view button:first-child { border-radius: 8px 0 0 8px; }
+.sims-view button:last-child { border-radius: 0 8px 8px 0; }
+.sim-card { overflow: hidden; }
+.sim-card-title { font: 600 1.08rem/1.3 var(--font-head); color: var(--navy); }
+.sim-card-ch, .sim-card-tags li { font-size: 0.8rem; }
+.sim-card-desc { font-size: 0.9rem; }
+.sim-card-tags li { border: 0; border-radius: 999px; background: var(--sky-pale); color: var(--sky-deep); padding: 2px 10px; }
+@media (min-width: 56em) { .sims-filter { top: calc(var(--header-h) + 16px); } }
+
+/* --------------------------------------------------------------------------
+   Course links above the footer of the center
+   -------------------------------------------------------------------------- */
+.site-foot { margin-top: 4rem; background: var(--oer-mist); border-top: 1px solid var(--line); font-size: 0.88rem; }
+.site-foot-inner { max-width: var(--max-w); padding: 32px var(--gutter); }
+@media (min-width: 52em) {
+  .site-foot-inner { grid-template-columns: 2fr 1fr; }
+  .foot-nav ul { columns: 2; column-gap: 32px; }
+  .foot-nav li { break-inside: avoid; }
+}
+.site-foot a { color: var(--sky-deep); }
+
+@media print {
+  .site-header, .site-footer, .site-foot, .site-head { display: none !important; }
+  body { background: #fff; }
+}

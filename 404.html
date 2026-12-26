@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Center for Aerospace Research</title>
+  <script>
+    /* Pages of the old address /mece3320-oer/ are now at /oer/ */
+    var p = location.pathname, o = '/mece3320-oer/';
+    if (p.indexOf(o) === 0) location.replace('/oer/' + p.slice(o.length) + location.search + location.hash);
+  </script>
+  <link rel="icon" type="image/png" href="/images/favicon-64.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">
+      <span class="brand-mark"><img class="brand-logo" src="/images/logo-256.png" alt="Center for Aerospace Research logo"></span>
+      <span class="brand-text">
+        <span class="brand-name">Center for Aerospace Research</span>
+        <span class="brand-sub">The University of Texas Rio Grande Valley</span>
+      </span>
+    </a>
+  </div>
+</header>
+<main>
+  <section class="section">
+    <div class="container">
+      <h1>Page not found</h1>
+      <p class="lead">This address has no page. The home page and the course materials are linked below.</p>
+      <p><a class="btn btn-primary" href="/">Home</a> <a class="btn btn-outline" href="/oer/">Open Course Materials</a></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
