@@ -671,7 +671,7 @@ body.has-dark-hero .site-header { border-bottom-color: transparent; box-shadow: 
   content: ""; display: block; width: 72px; height: 2px; margin-top: 0.4em;
   background: linear-gradient(90deg, var(--sand), transparent);
 }
-.page-hero-split .lead { margin-bottom: 28px; }
+.page-hero-split .lead, .page-hero-split h1:has(+ .hero-actions) { margin-bottom: 28px; }
 .page-hero-split .btn-primary { background: #fff; color: var(--navy); }
 .page-hero-split .btn-primary:hover { background: var(--sky-pale); }
 .page-hero-split .btn-outline { background: transparent; border-color: rgba(255,255,255,0.35); color: #fff; }
@@ -727,7 +727,7 @@ body.has-dark-hero .site-header { border-bottom-color: transparent; box-shadow: 
    column, --r, its row, and --rs, its height in rows. The class soft on the section widens the fades. On a phone a row is 6 columns wide. Set per photo:
    --ps, its width in columns, --po, its order, and the class p0 (first in its row). */
 .page-hero-wall { --b: 36px; padding: 0; }
-.wall-text { display: grid; grid-template-columns: auto 1fr; gap: 64px; align-items: center; padding-top: 44px; padding-bottom: 36px; }
+.wall-text { display: grid; grid-template-columns: auto 1fr; gap: 64px; align-items: center; padding-top: 34px; padding-bottom: 26px; }
 .wall-text h1 { margin: 0; font-size: clamp(2.3rem, 4.4vw, 3.3rem); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
 .wall-text h1::after {
   content: ""; display: block; width: 72px; height: 2px; margin-top: 0.4em;
