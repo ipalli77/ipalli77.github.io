@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Exo+2:wght@200;300&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="images/favicon-64.png">
-  <link rel="stylesheet" href="css/style.css?v=16">
+  <link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
 
@@ -28,7 +28,7 @@
         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
         <li class="nav-item has-dropdown">
-          <button class="nav-link" type="button" aria-expanded="false" aria-haspopup="true">People<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <a class="nav-link" href="people.html" aria-expanded="false" aria-haspopup="true">People<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
           <ul class="dropdown">
             <li><a href="people.html#faculty">Faculty<small>Directors and affiliated faculty</small></a></li>
             <li><a href="people.html#staff">Research Staff<small>Scientists, engineers and postdocs</small></a></li>
@@ -37,7 +37,7 @@
           </ul>
         </li>
         <li class="nav-item has-dropdown">
-          <button class="nav-link" type="button" aria-expanded="false" aria-haspopup="true">Research<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <a class="nav-link" href="research.html" aria-expanded="false" aria-haspopup="true">Research<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
           <ul class="dropdown">
             <li><a href="research.html#areas">Research Areas<small>Thrusts and focus topics</small></a></li>
             <li><a href="research.html#projects">Current Projects<small>Funded and ongoing work</small></a></li>
@@ -54,7 +54,7 @@
           </ul>
         </li>
         <li class="nav-item has-dropdown">
-          <button class="nav-link" type="button" aria-expanded="false" aria-haspopup="true">Activities<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <a class="nav-link" href="activities.html" aria-expanded="false" aria-haspopup="true">Activities<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
           <ul class="dropdown">
             <li><a href="activities.html#news">News<small>Announcements and highlights</small></a></li>
             <li><a href="activities.html#events">Events & Seminars<small>Talks, workshops and visits</small></a></li>
@@ -69,14 +69,17 @@
 </header>
 
 <main>
-  <section class="page-hero page-hero-dark page-hero-wall">
+  <section class="page-hero page-hero-dark page-hero-wall soft">
     <div class="container wall-text">
-      <h1>Our people</h1>
-      <p class="lead">Faculty, research staff, students and alumni who make up the Center.</p>
+      <h1>Faculty, Staff and Students</h1>
+      <p class="lead">The faculty, research staff, students and alumni of the Center for Aerospace Research.</p>
     </div>
-    <div class="wall" style="--row: clamp(236px, 26vw, 520px); --phone-row: 50vw">
-      <img class="r0 c0 p0" style="--s:68;--ps:6;--po:1;object-position:50% 70%" src="images/group-outdoor.jpg" width="1600" height="913" alt="A group of people outdoors in front of trees, many of them making a V sign with one hand.">
-      <img class="r0 p0" style="--s:52;--ps:6;--po:2;object-position:50% 45%" src="images/group-fan.jpg" width="1086" height="828" alt="A group of people stand in front of a large red fan in a laboratory.">
+    <div class="wall" style="--row: clamp(150px, 19.5vw, 390px); --phone-row: 50vw">
+      <img class="r0 c0 p0" style="--s:66;--ps:6;--po:1;object-position:50% 42%" src="images/group-outdoor.jpg" width="1600" height="913" alt="A group of people outdoors in front of trees, many of them making a V sign with one hand.">
+      <img class="r0 p0" style="--l:26px;--s:54;--ps:6;--po:2;object-position:50% 22%" src="images/group-fan.jpg" width="1086" height="828" alt="A group of people stand in front of a large red fan in a laboratory.">
+      <img class="c0 p0" style="--s:27;--ps:2;--po:3;object-position:50% 52%" src="images/about-lab-presenter.jpg" width="420" height="960" alt="A person in a black UTRGV shirt speaks in the laboratory while others listen.">
+      <img style="--s:51;--ps:2;--po:4;object-position:80% 25%" src="images/people-student-desk.jpg" width="1400" height="964" alt="A smiling person in a blue sweatshirt works at a desk with a large monitor.">
+      <img style="--s:42;--ps:2;--po:5;object-position:28% 40%" src="images/about-biofluids-lab.jpg" width="900" height="1200" alt="A person stands in the laboratory in front of the Bio-Fluids Research Laboratory poster.">
     </div>
   </section>
 
@@ -161,10 +164,7 @@
 
   <section class="section" id="students">
     <div class="container">
-      <div class="head-photo">
-        <div class="section-head"><div><h2>Graduate &amp; undergraduate researchers</h2><p>Research positions and internships are described on the <a href="teaching.html#opportunities">Teaching page</a>.</p></div></div>
-        <img src="images/people-student-desk.jpg" width="1400" height="964" style="object-position:50% 38%" alt="A smiling person in a blue sweatshirt works at a desk with a large monitor.">
-      </div>
+      <div class="section-head"><div><h2>Graduate &amp; undergraduate researchers</h2><p>Research positions and internships are described on the <a href="teaching.html#opportunities">Teaching page</a>.</p></div></div>
       <h3>Doctoral students</h3>
       <div class="grid grid-4" style="margin-bottom:32px">
         <div class="card person">
