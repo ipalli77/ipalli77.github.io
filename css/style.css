@@ -802,3 +802,8 @@ img.card-media { display: block; width: 100%; height: auto; object-fit: cover; }
   .video-row { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
   .video-row figure:first-child { grid-column: 1 / 3; }
 }
+
+/* The first row fades into the header through a shade, so photos of different brightness meet without an edge */
+.top-shade img.r0 { --t: 0px; margin-top: 0; height: 100%; }
+.top-shade::after { content: ""; position: absolute; inset: -1px 0 auto; height: 72px; z-index: 3; pointer-events: none; background: linear-gradient(180deg, #0a0f20, rgba(10,15,32,0.72) 32%, rgba(10,15,32,0.28) 68%, transparent); }
+@media (max-width: 760px) { .top-shade::after { display: none; } .top-shade img.r0:not(.p1) { --t: var(--b); margin-top: calc(-1 * var(--t)); height: calc(100% + var(--t)); } }
