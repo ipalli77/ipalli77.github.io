@@ -145,9 +145,16 @@ main h4 { font-size: 1.05rem; }
   box-shadow: 0 1px 2px rgba(31, 42, 68, 0.03);
 }
 .course-grid { gap: 24px; }
-.course { padding: 24px; }
-.course-icon, .course.ready .course-icon { width: 3.5rem; height: 3.5rem; padding: 9px; border-radius: 10px; background: var(--sky-pale); color: var(--sky-deep); }
-.course.prep .course-icon { background: var(--mist); color: var(--muted); }
+/* Course boxes match the cards of the center pages: a line along the top edge, a soft shadow and a white icon on navy.
+   A course in preparation has a pale line and icon, so that it does not look available. */
+.course, .course.ready {
+  --accent: #c3cedc;
+  padding: 26px 24px 24px; border-top-color: transparent;
+  background: linear-gradient(var(--accent), var(--accent)) top / 100% 3px no-repeat border-box, #fff;
+}
+.course.ready { --accent: var(--navy); box-shadow: var(--shadow); }
+.course-icon, .course.ready .course-icon { width: 3.5rem; height: 3.5rem; padding: 9px; border-radius: 10px; background: linear-gradient(145deg, var(--navy) 0%, #34507a 100%); color: #fff; }
+.course.prep .course-icon { background: #e9eef4; color: var(--muted); }
 .course-body h3 { font-size: 1.25rem; }
 .course-body h3 a { color: var(--navy); text-decoration: none; }
 .course-body h3 a:hover { color: var(--sky-deep); text-decoration: underline; }
