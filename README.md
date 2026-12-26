@@ -70,4 +70,5 @@ places three photos (`split-photos`, the first one large) on the right side and 
 A wide photo of about 2400 by 1350 pixels is sharpest. Remove its location data first, because
 the images are public. Without a photo, a dark gradient is shown.
 To make any other page's header dark, add the `page-hero-dark` class to its
-`<section class="page-hero">`.
+`<section class="page-hero">`. The About header also uses
+`page-hero-logo`, which shows the logo on the right.

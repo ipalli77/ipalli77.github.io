@@ -718,3 +718,18 @@ body.has-dark-hero .site-header { border-bottom-color: transparent; box-shadow: 
 .aside .event-list li { display: flex; align-items: center; gap: 14px; padding: 12px 0; line-height: 1.5; }
 .list-item.event-item { grid-template-columns: 58px 1fr; gap: 20px; align-items: center; }
 .nowrap { white-space: nowrap; }
+
+/* The dark header of the About page, with the logo on the right */
+.page-hero-logo { padding: 72px 0; }
+.page-hero-logo .container { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+.page-hero-logo h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); font-weight: 600; letter-spacing: -0.01em; }
+.page-hero-logo h1::after {
+  content: ""; display: block; width: 72px; height: 2px; margin-top: 0.4em;
+  background: linear-gradient(90deg, var(--sand), transparent);
+}
+.page-hero-logo img { flex: none; width: 220px; height: 220px; object-fit: contain; filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45)); }
+@media (max-width: 760px) {
+  .page-hero-logo { padding: 44px 0 40px; }
+  .page-hero-logo .container { flex-direction: column-reverse; align-items: flex-start; gap: 20px; }
+  .page-hero-logo img { width: 96px; height: 96px; }
+}
