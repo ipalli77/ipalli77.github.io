@@ -757,6 +757,15 @@ body.has-dark-hero .site-header { border-bottom-color: transparent; box-shadow: 
 .wall img.c0 { --l: 0px; }
 .wall img.r0 { margin-top: 0; height: 100%; }
 @media (max-width: 900px) { .wall-text { grid-template-columns: 1fr; gap: 20px; } }
+/* Two wide photos side by side: a soft shade over the join brings a bright and a dark photo together */
+.wall-two { position: relative; }
+@media (min-width: 761px) {
+  .wall-two img:last-child { --l: clamp(28px, 3.1vw, 60px); }
+  .wall-two::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, transparent 36%, rgba(13,20,40,0.16) 45%, rgba(13,20,40,0.5) 53.5%, rgba(13,20,40,0.16) 62%, transparent 72%);
+  }
+}
 .page-hero-wall.soft { --b: 72px; }
 @media (max-width: 1000px) { .page-hero-wall.soft { --b: 48px; } }
 @media (max-width: 760px) {
@@ -769,3 +778,9 @@ body.has-dark-hero .site-header { border-bottom-color: transparent; box-shadow: 
   .wall img.r0 { margin-top: calc(-1 * var(--t)); height: calc(100% + var(--t)); }
 }
 
+/* A photo in a card, and a photo beside a section heading */
+img.card-media { display: block; width: 100%; height: auto; object-fit: cover; }
+.head-photo { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 36px; }
+.head-photo .section-head { margin-bottom: 0; }
+.head-photo img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); box-shadow: 0 6px 20px rgba(31,42,68,0.12); }
+@media (max-width: 760px) { .head-photo { grid-template-columns: 1fr; gap: 20px; } }
