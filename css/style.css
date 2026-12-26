@@ -304,7 +304,7 @@ ul { padding-left: 1.2em; }
 .btn:hover { text-decoration: none; }
 .btn-primary { background: var(--navy); color: #fff; }
 .btn-primary:hover { background: var(--navy-soft); }
-.btn-outline { border-color: var(--line); color: var(--navy); background: #fff; }
+.btn-outline { border-color: #b4c0d1; color: var(--navy); background: #fff; }
 .btn-outline:hover { border-color: var(--sky); color: var(--sky-deep); }
 .btn-sm { padding: 7px 14px; font-size: 0.85rem; }
 
@@ -333,22 +333,32 @@ ul { padding-left: 1.2em; }
 .grid-4 { grid-template-columns: repeat(4, 1fr); }
 
 .card {
-  background: var(--paper);
+  --accent: var(--navy);
+  /* The first layer draws the accent along the top edge and follows the rounded corners */
+  background: linear-gradient(var(--accent), var(--accent)) top / 100% 3px no-repeat border-box, var(--paper);
   border: 1px solid var(--line);
+  border-top-color: transparent;
   border-radius: var(--radius);
-  padding: 24px;
-  box-shadow: 0 1px 2px rgba(31,42,68,0.03);
+  padding: 26px 24px 24px;
+  box-shadow: var(--shadow);
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
-a.card { color: inherit; display: block; }
-a.card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: var(--shadow); border-color: #cfd8e4; }
+/* Cards that are links have an arrow and turn orange along the top edge on hover */
+a.card { color: inherit; display: flex; flex-direction: column; }
+a.card:hover { --accent: var(--sand); text-decoration: none; transform: translateY(-2px); box-shadow: 0 2px 4px rgba(31, 42, 68, 0.06), 0 12px 28px rgba(31, 42, 68, 0.12); }
+a.card:focus-visible { --accent: var(--sand); }
+a.card:not([href="#"])::after {
+  content: "\2192"; margin-top: auto; padding-top: 12px; align-self: flex-end;
+  font-size: 1.15rem; line-height: 1; color: var(--sky-deep); transition: color .18s ease;
+}
+a.card:not([href="#"]):hover::after { color: var(--sand); }
 .card h3 { margin-top: 0.4rem; }
 .card p:last-child { margin-bottom: 0; }
 
 .card-icon {
-  width: 44px; height: 44px; border-radius: 10px;
-  background: var(--sky-pale); color: var(--sky-deep);
-  display: grid; place-items: center; margin-bottom: 12px;
+  width: 46px; height: 46px; border-radius: 10px; flex: none;
+  background: linear-gradient(145deg, var(--navy) 0%, #34507a 100%); color: #fff;
+  display: grid; place-items: center; margin-bottom: 14px;
 }
 .card-icon svg { width: 22px; height: 22px; }
 
@@ -384,8 +394,8 @@ a.card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: v
 .avatar {
   width: 120px; height: 120px; border-radius: 50%;
   margin: 0 auto 14px;
-  background: linear-gradient(135deg, var(--sky-pale), #cfdcea);
-  display: grid; place-items: center; color: var(--sky-deep);
+  background: linear-gradient(145deg, var(--navy) 0%, #34507a 100%);
+  display: grid; place-items: center; color: #fff;
 }
 .avatar svg { width: 48px; height: 48px; }
 .person h3 { margin-bottom: 2px; font-size: 1.1rem; }
@@ -411,7 +421,9 @@ a.card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: v
 /* Two-column content */
 .split { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: start; }
 .aside {
-  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+  background: linear-gradient(var(--navy), var(--navy)) top / 100% 3px no-repeat border-box, #fff;
+  border: 1px solid var(--line); border-top-color: transparent; border-radius: var(--radius); padding: 26px 24px 24px;
+  box-shadow: var(--shadow);
   position: sticky; top: calc(var(--header-h) + 24px);
 }
 .aside h4 { margin-bottom: 10px; }
@@ -693,3 +705,16 @@ body.has-dark-hero .site-header { border-bottom-color: transparent; box-shadow: 
 .contacts .card { display: flex; flex-direction: column; padding: 20px; }
 .contacts p { flex: 1; font-size: 0.93rem; color: var(--muted); }
 .contacts a { font-size: 0.88rem; }
+
+/* Events: a navy tile with the date, and the name and time beside it */
+.date-tile {
+  flex: none; width: 58px; padding: 7px 0 6px; border-radius: 8px; text-align: center; line-height: 1.15;
+  background: linear-gradient(145deg, var(--navy) 0%, #34507a 100%); color: #fff;
+}
+.date-tile span { display: block; }
+.date-tile .mon { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #ffc4a6; }
+.date-tile .day { font-family: var(--font-head); font-size: 1.45rem; font-weight: 600; }
+.date-tile .yr { font-size: 0.68rem; color: rgba(255,255,255,0.8); }
+.aside .event-list li { display: flex; align-items: center; gap: 14px; padding: 12px 0; line-height: 1.5; }
+.list-item.event-item { grid-template-columns: 58px 1fr; gap: 20px; align-items: center; }
+.nowrap { white-space: nowrap; }
