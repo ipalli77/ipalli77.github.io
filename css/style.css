@@ -633,7 +633,33 @@ body.has-dark-hero .site-header { border-bottom-color: transparent; box-shadow: 
   }
 }
 
-/* A photo beside the title of a light page header */
-.page-hero-split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
-.page-hero-split img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
-@media (max-width: 760px) { .page-hero-split { grid-template-columns: 1fr; gap: 24px; } }
+/* A dark page header with a photo that fills the right side and fades into the navy */
+.page-hero-split { overflow: hidden; min-height: 480px; padding: 72px 0; display: flex; align-items: center; }
+.page-hero-split .container { width: 100%; }
+.page-hero-split .split-text { max-width: 480px; }
+.page-hero-split h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); font-weight: 600; letter-spacing: -0.01em; }
+.page-hero-split h1::after {
+  content: ""; display: block; width: 72px; height: 2px; margin-top: 0.4em;
+  background: linear-gradient(90deg, var(--sand), transparent);
+}
+.page-hero-split .lead { margin-bottom: 28px; }
+.page-hero-split .btn-primary { background: #fff; color: var(--navy); }
+.page-hero-split .btn-primary:hover { background: var(--sky-pale); }
+.page-hero-split .btn-outline { background: transparent; border-color: rgba(255,255,255,0.35); color: #fff; }
+.page-hero-split .btn-outline:hover { border-color: #fff; color: #fff; }
+.page-hero-split .split-photo {
+  position: absolute; top: 0; right: 0; width: 58%; height: 100%;
+  object-fit: cover; object-position: 50% 62%;
+  filter: brightness(0.94);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.12) 9%, rgba(0,0,0,0.75) 25%, #000 36%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.12) 9%, rgba(0,0,0,0.75) 25%, #000 36%);
+}
+@media (max-width: 900px) {
+  .page-hero-split { display: block; min-height: 0; padding: 0 0 44px; }
+  .page-hero-split .split-text { max-width: none; }
+  .page-hero-split .split-photo {
+    position: static; display: block; width: 100%; height: auto; aspect-ratio: 3 / 2;
+    -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+  }
+}
