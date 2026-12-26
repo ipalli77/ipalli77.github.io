@@ -792,3 +792,13 @@ img.card-media { display: block; width: 100%; height: auto; object-fit: cover; }
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: rgba(20,32,62,0.12);
 }
+
+/* A row of videos with equal heights: one wide video and two tall ones (Activities) */
+.video-row { display: grid; grid-template-columns: 1.767fr 0.566fr 0.566fr; gap: 24px; margin: 16px 0 40px; }
+.video-row figure { margin: 0; min-width: 0; }
+.video-row video { display: block; width: 100%; height: auto; border-radius: var(--radius); background: var(--space-900); box-shadow: 0 6px 20px rgba(31,42,68,0.12); }
+.video-row figcaption { margin-top: 10px; color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 760px) {
+  .video-row { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+  .video-row figure:first-child { grid-column: 1 / 3; }
+}
