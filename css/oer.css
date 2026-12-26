@@ -100,6 +100,9 @@ section[id], .toc > li { scroll-margin-top: 0; }
   .cn-pages a { background: #fff; border-color: var(--line); }
 }
 
+/* The page column fills the width of the center pages, which gives long equations more room */
+@media (min-width: 64em) { .layout-chapter:not(:has(.sim)) { grid-template-columns: 15rem minmax(0, 1fr); } }
+
 /* --------------------------------------------------------------------------
    Headings and page heads
    -------------------------------------------------------------------------- */
@@ -267,7 +270,95 @@ input[type="number"], .field select, .calc-wide input[type="text"], .calc-vars i
 }
 .site-foot a { color: var(--sky-deep); }
 
+/* --------------------------------------------------------------------------
+   Navy and orange accents, as on the center pages
+   Navy line on top: worked problems, exercises, calculators, simulations and
+   chapters. Orange line on top: learning objectives. Orange line at the side:
+   concepts. Blue line at the side: notes and links to tools. Blue line on top:
+   interactives. The text itself has no hover effects.
+   -------------------------------------------------------------------------- */
+
+/* Navy banner of the landing page and the course home pages */
+.course-hero { padding: 64px 0 56px; }
+.course-hero::before {
+  border-bottom: 0; background-color: var(--space-800);
+  background-image:
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 28px),
+    radial-gradient(900px 420px at 85% -10%, rgba(91,141,184,0.3), transparent 60%),
+    linear-gradient(160deg, var(--space-700) 0%, var(--space-900) 80%);
+}
+.course-hero h1, .course-hero .byline { color: #fff; }
+.course-hero h1::after { width: 72px; }
+.course-hero .subtitle, .course-hero .hero-sub + .subtitle { color: rgba(255,255,255,0.82); }
+.course-hero .publisher { color: rgba(255,255,255,0.75); }
+.course-hero .eyebrow a, .course-hero .hero-sub { color: #9ec3e6; }
+.hero-links li a, .hero-links li a:hover { background: transparent; border-color: rgba(255,255,255,0.4); color: #fff; }
+.hero-links li a:hover { border-color: #fff; }
+.hero-links li:first-child a { background: #fff; border-color: #fff; color: var(--navy); }
+.hero-links li:first-child a:hover { background: var(--sky-pale); color: var(--navy); }
+
+/* Short orange line under the page titles and the main section headings */
+.course-hero h1::after, .page-head h1::after, .chapter-opener h1::after, main h2::after {
+  content: ""; display: block; width: 56px; height: 2px; margin-top: 0.4em;
+  background: linear-gradient(90deg, var(--sand), transparent);
+}
+.objectives h2::after { content: none; }
+.problem-group > h2 { margin-bottom: 0.7rem; }
+.sims-head .lede { margin-top: 1rem; }
+.chapter-opener { padding-bottom: 0; }
+.chapter-opener::after { content: none; }
+
+/* Numbers of the chapters, in white on navy */
+.chapter-num, .toc .ready .toc-num {
+  display: grid; place-items: center; border-radius: 10px;
+  background: linear-gradient(145deg, var(--navy) 0%, #34507a 100%); color: #fff;
+}
+.chapter-num { width: 84px; height: 84px; font-size: 2.9rem; line-height: 1; align-self: start; }
+.toc .ready .toc-num { width: 52px; height: 52px; font-size: 1.6rem; }
+
+/* Boxes with a line along the top edge */
+.example, .problem, .calc, .objectives, .toc > li, .idea .widget, .widget {
+  --accent: var(--navy);
+  background: linear-gradient(var(--accent), var(--accent)) top / 100% 3px no-repeat border-box, #fff;
+  border: 1px solid var(--line); border-top-color: transparent; border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.problem { margin: 1.5rem 0; padding: 22px clamp(1rem, 3vw, 28px) 24px; }
+.problem > :last-child { margin-bottom: 0; }
+.calc { padding: 26px clamp(1rem, 3vw, 28px); }
+.objectives { --accent: var(--sand); padding: 22px clamp(1rem, 3vw, 28px); }
+.objectives h2 { margin-top: 0; }
+.idea .widget, .widget { --accent: var(--sky); }
+.sim, .sim-card { border-top: 3px solid var(--navy); box-shadow: var(--shadow); }
+.sims-filter { box-shadow: var(--shadow); }
+
+/* Chapters on the course home pages */
+.toc, .toc-part + .toc { display: grid; gap: 16px; border-top: 0; margin-top: 1rem; }
+.toc > li { padding: 22px 24px; }
+
+/* Buttons: solid navy for the main one */
+.toc-links a, .pager a, .toc-inline a, .course-links a, details.answers > summary, .sims-clear, .sims-chip,
+.course-site-nav a.nav-pdf, .sim-presets button, .sim-bar button { border-color: #b4c0d1; }
+.toc-links li:first-child a, .pager .next, .cn-pages a[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.toc-links li:first-child a:hover, .pager .next:hover { background: var(--navy-soft); border-color: var(--navy-soft); color: #fff; }
+.pager .next span { color: rgba(255,255,255,0.78); }
+.sim-bar .sim-play { border-color: var(--navy); }
+details.answers[open] > *:not(summary) { background: var(--mist); }
+
+@media (max-width: 40em) {
+  .chapter-opener { column-gap: 16px; }
+  .chapter-num { width: 60px; height: 60px; font-size: 2.1rem; }
+  .toc > li { padding: 20px 18px; column-gap: 14px; }
+  .toc .ready .toc-num { width: 44px; height: 44px; font-size: 1.35rem; }
+  .course-hero { padding: 44px 0 40px; }
+}
+
 @media print {
   .site-header, .site-footer, .site-foot, .site-head { display: none !important; }
   body { background: #fff; }
+  .course-hero::before { content: none; }
+  .course-hero h1, .course-hero .byline, .course-hero .subtitle, .course-hero .hero-sub + .subtitle, .course-hero .publisher { color: var(--navy); }
+  .hero-links { display: none; }
+  .chapter-num, .toc .ready .toc-num { background: none; color: var(--navy); }
+  .example, .problem, .calc, .objectives, .toc > li, .widget, .sim, .sim-card { box-shadow: none; border-top: 2px solid var(--navy); }
 }
