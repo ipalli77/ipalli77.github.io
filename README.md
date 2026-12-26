@@ -61,7 +61,7 @@ After running `tools/build_oer.py`, commit and push both repositories.
 
 The home hero and the Research, Facilities and Teaching page headers are dark, image-led
 sections; every other page stays light. The Teaching header uses `page-hero-split`, which
-places an `<img class="split-photo">` on the right side and the text on the left. To add a photo, put it in `images/`, add the
+places three photos (`split-photos`, the first one large) on the right side and the text on the left. To add a photo, put it in `images/`, add the
 `has-photo` class and set two properties on the section. The path is relative to
 `css/style.css`, and `--hero-pos` sets the part of the photo that stays in view:
 
