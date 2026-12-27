@@ -807,3 +807,13 @@ img.card-media { display: block; width: 100%; height: auto; object-fit: cover; }
 .top-shade img.r0 { --t: 0px; margin-top: 0; height: 100%; }
 .top-shade::after { content: ""; position: absolute; inset: -1px 0 auto; height: 72px; z-index: 3; pointer-events: none; background: linear-gradient(180deg, #0a0f20, rgba(10,15,32,0.72) 32%, rgba(10,15,32,0.28) 68%, transparent); }
 @media (max-width: 760px) { .top-shade::after { display: none; } .top-shade img.r0:not(.p1) { --t: var(--b); margin-top: calc(-1 * var(--t)); height: calc(100% + var(--t)); } }
+
+/* Partners and sponsors (About): the name in the site's own type on a navy and teal box, in place of a logo */
+.partner { padding-top: 0; overflow: hidden; }
+.partner p { margin-top: 10px; }
+.card .partner-name {
+  display: grid; place-items: center; text-align: center; text-wrap: balance;
+  min-height: 116px; margin: 0 -24px 18px; padding: 18px 22px;
+  background: linear-gradient(135deg, var(--navy) 0%, #24506a 62%, #2a6f7c 100%);
+  color: #fff; font-size: 1.2rem; line-height: 1.3;
+}
