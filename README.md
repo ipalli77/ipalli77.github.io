@@ -9,7 +9,7 @@ Open `index.html` in a browser, or serve the folder with any static server:
 
     index.html          Home: hero, stats, research areas, news, teaching, call to action
     about.html          Mission, goals, partners, leadership
-    people.html         Faculty · Research staff · Students · Alumni  (#faculty #staff #students #alumni)
+    people.html         Faculty · Students · Alumni  (#faculty #students #alumni)
     research.html       Research areas · Current projects              (#areas #projects, one id per area)
     publications.html   Publications by year
     facilities.html     Labs and equipment
