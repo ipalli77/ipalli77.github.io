@@ -17,6 +17,9 @@
     #alumni .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 254px), 1fr)); }
     #alumni .card.person { padding-left: 4px; padding-right: 4px; }
     #alumni .person .role { white-space: nowrap; }
+    #alumni .portrait-pair { display: flex; justify-content: center; gap: 12px; margin-bottom: 14px; }
+    #alumni .portrait-pair .avatar { margin: 0; }
+    #alumni .portrait-pair a img { display: block; width: auto; height: 120px; border-radius: 8px; }
     #alumni .org { color: #285a88; font-weight: 600; }</style>
 </head>
 <body>
@@ -356,7 +359,10 @@
           <div class="role">B.S.<br>Launch Engineer<br><span class="org">SpaceX</span><br>Cape Canaveral, FL</div>
         </div>
         <div class="card person">
-          <div class="avatar"><img src="images/people-alexandra-alaniz.jpg" alt="Portrait of Alexandra Alaniz" loading="lazy"></div>
+          <div class="portrait-pair">
+            <div class="avatar"><img src="images/people-alexandra-alaniz.jpg" alt="Portrait of Alexandra Alaniz" loading="lazy"></div>
+            <a href="images/about-rocket-launch.jpg"><img src="images/about-rocket-launch.jpg" width="466" height="826" loading="lazy" alt="Students raise a rocket on its launch rail in a desert. Opens the full photo."></a>
+          </div>
           <h3>Alexandra Alaniz</h3>
           <div class="role">B.S.<br>Flight Controller<br><span class="org">NASA Johnson Space Center</span><br>Houston, TX<br><span class="org">Founding President<br>UTRGV Rocket Launchers</span></div>
         </div>
