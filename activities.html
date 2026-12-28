@@ -23,6 +23,10 @@
     .bbq-wall { --b: 28px; aspect-ratio: 1092 / 358; grid-template-rows: 191fr 167fr; margin: 16px 0 40px; border-radius: var(--radius); }
     .bbq-wall img { --t: 14px; }
     @media (min-width: 761px) { .bbq-wall img.top { --t: 0px; } .bbq-wall img.near { --l: 14px; } }
+    /* Empty photo space in the shape of the BBQ block. Replace it with a wall of photos. */
+    .photo-space { height: auto; aspect-ratio: 1092 / 358; margin: 16px 0 40px; border-radius: var(--radius); }
+    .photo-space:last-child { margin-bottom: 0; }
+    @media (max-width: 760px) { .photo-space { aspect-ratio: 3 / 2; } }
     @media (max-width: 760px) {
       .bbq-wall { --b: 14px; aspect-ratio: 327 / 603; grid-template-columns: repeat(120, minmax(0, 1fr)); grid-template-rows: 139fr 116fr 108fr 121fr 119fr; }
       .bbq-wall img.ptop { --t: 0px; }
@@ -128,10 +132,12 @@
         <img style="--s:22;--ps:59;--po:8" src="images/bbq-plate-line.jpg" width="900" height="694" loading="lazy" alt="People fill plates at a food table beside a brick building.">
         <img class="near" style="--s:25;--ps:61;--po:10" src="images/bbq-table.jpg" width="900" height="656" loading="lazy" alt="People eat together at a long table under a canopy.">
       </div>
-      <div class="grid grid-2">
-        <div class="card"><div class="card-media">Photo</div><h3>[K‑12 STEM program]</h3><p class="placeholder">[Summer camps, school visits, rocketry or drone workshops for local students.]</p></div>
-        <div class="card"><div class="card-media">Photo</div><h3>[Teacher professional development]</h3><p class="placeholder">[Workshops and curriculum resources for area teachers.]</p></div>
-      </div>
+      <h3>K‑12 STEM program</h3>
+      <p>Details coming soon.</p>
+      <div class="card-media photo-space">Photos coming soon</div>
+      <h3>Teacher professional development</h3>
+      <p>Details coming soon.</p>
+      <div class="card-media photo-space">Photos coming soon</div>
     </div>
   </section>
 
