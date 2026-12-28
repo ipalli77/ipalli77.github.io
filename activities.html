@@ -10,14 +10,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Exo+2:wght@200;300&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="images/favicon-64.png">
   <link rel="stylesheet" href="css/style.css?v=25">
-  <style>/* Trial banner: the photos reach the top edge, with a light navy band behind the title that fades out below it */
+  <style>/* Trial banner: a see-through navy band behind the title and its orange line, which fades out below them.
+       --full is where the fade starts, just under the line. The photos start --drop below the top edge, so that the
+       band ends above the faces. The space above them has the colors of the photos and blends in under the band. */
+    .photo-top { --f: clamp(2.3rem, 4.4vw, 3.3rem); --full: calc(44px + 1.6 * var(--f)); --drop: 72px; }
     .photo-top .wall-text { position: absolute; z-index: 3; inset: 0 0 auto; }
-    .photo-top .wall::after { content: ""; position: absolute; inset: 0 0 auto; height: 150px; z-index: 2; pointer-events: none;
-      background: linear-gradient(180deg, rgba(20,30,54,0.87) 0%, rgba(20,30,54,0.84) 60%, rgba(20,30,54,0.46) 82%, transparent 100%); }
-    @media (min-width: 761px) { .photo-top .wall img { --t: 0px; } }
-    @media (max-width: 760px) { .photo-top .wall { grid-template-rows: 82vw; }
-      .photo-top .wall-text { padding-top: 18px; } .photo-top .wall img.p0:first-child { --t: 0px; }
-      .photo-top .wall::after { height: 112px; } }
+    .photo-top .wall { padding-top: var(--drop); background: linear-gradient(90deg, #bfc1c5 0 43%, #34528f 49% 62%, #cbc9c3 67%); }
+    .photo-top .wall::after { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--full) + 54px); z-index: 2; pointer-events: none;
+      background: linear-gradient(180deg, rgba(20,30,54,0.87) 0, rgba(20,30,54,0.85) var(--full), rgba(20,30,54,0.44) calc(var(--full) + 24px), transparent 100%); }
+    @media (min-width: 761px) { .photo-top .wall img { --t: 36px; } }
+    @media (max-width: 760px) {
+      .photo-top { --full: calc(28px + 1.6 * var(--f)); --drop: 62px; }
+      .photo-top .wall { grid-template-rows: calc(82vw - 24px); background: #bfc1c5; }
+      .photo-top .wall-text { padding-top: 18px; } .photo-top .wall img.p0:first-child { --t: 24px; }
+      .photo-top .wall::after { height: calc(var(--full) + 40px); }
+    }
     /* BBQ: ten photos that blend into each other, two rows of five, or five rows of two on a phone.
        The shape of the block and the widths follow the photos, so that no one is cropped. */
     .bbq-wall { --b: 28px; aspect-ratio: 1092 / 358; grid-template-rows: 191fr 167fr; margin: 16px 0 40px; border-radius: var(--radius); }
