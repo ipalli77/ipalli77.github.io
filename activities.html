@@ -31,9 +31,17 @@
     .news-photos { display: grid; gap: 14px; margin-top: 16px; }
     .news-photos figure { margin: 0; }
     .news-photos figcaption { margin-top: 8px; color: var(--muted); font-size: 0.9rem; }
+    .news-video { margin: 16px 0 0; }
+    .news-video video { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--space-900); }
+    .news-video figcaption { margin-top: 8px; color: var(--muted); font-size: 0.9rem; }
     .news-photos img { display: block; width: 100%; height: auto; border-radius: 8px; }
     /* A story with photos is two columns wide, with the photos side by side and other stories next to it */
-    @media (min-width: 1001px) { .news-card.has-photos { grid-column: span 2; grid-row: span 2; } }
+    @media (min-width: 1001px) {
+      #news-all { grid-auto-flow: dense; }
+      .news-card.has-photos { grid-column: span 2; grid-row: span 2; }
+      .news-card.has-video { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 28px; align-items: start; }
+      .news-card.has-video .news-video { margin-top: 0; }
+    }
     @media (min-width: 761px) { .news-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     /* BBQ: ten photos that blend into each other, two rows of five, or five rows of two on a phone.
        The shape of the block and the widths follow the photos, so that no one is cropped. */

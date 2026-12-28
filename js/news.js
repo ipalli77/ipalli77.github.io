@@ -9,6 +9,11 @@
      photos   optional: one or more photos, shown under the text on the Activities page.
               Each has src (the file), width and height (in pixels) and alt (a short description).
               A caption under the photo is optional.
+     details  optional: more sentences, shown only on the Activities page.
+              Each has text and an optional label, which is shown in bold before the text.
+     video    optional: one video, shown only on the Activities page. It plays when a visitor starts it.
+              It has src (the file), poster (a still image), width and height (in pixels),
+              label (a description for screen readers) and an optional caption.
 */
 const NEWS = [
   {
@@ -25,7 +30,17 @@ const NEWS = [
     id: "hexacopter-first-flight",
     date: "November 2026",
     title: "First test flight of the hexacopter drone",
-    text: "The seed-planting hexacopter drone was flight tested to test flight path, navigation and control."
+    text: "The seed-planting hexacopter drone was flight tested to test flight path, navigation and control.",
+    details: [
+      { text: "The test flight took place at Dr. Stephen Crown's ranch in Linn, TX." },
+      { label: "Mission", text: "Develop a low-cost drone that plants seed at regular intervals on farms and ranchland in the Rio Grande Valley." },
+      { label: "Vision", text: "Use drones to find stressed or diseased areas of crops, so that they can be checked on the ground and treated early." }
+    ],
+    video: {
+      src: "videos/hexacopter-test-flight.mp4", poster: "images/hexacopter-test-flight.jpg", width: 1280, height: 720,
+      label: "Video from the test flight, looking straight down at the ground, beside the flight data and a map of the flight path. The video has no sound.",
+      caption: "Video from the test flight with the flight data and a map. Blue marks the best ground for planting and violet marks possible ground."
+    }
   },
   {
     id: "spacex-internship",
@@ -67,6 +82,31 @@ const NEWS = [
       const card = el('article', 'card news-card');
       card.id = 'news-' + n.id;
       card.append(el('span', 'muted news-date', n.date), el('h3', '', n.title), el('p', '', n.text));
+      (n.details || []).forEach(function (d) {
+        const p = el('p');
+        if (d.label) p.append(el('strong', '', d.label + ': '));
+        p.append(d.text);
+        card.append(p);
+      });
+      if (n.video) {
+        // The text goes in one block, so that it can sit beside the video on a wide screen
+        const words = el('div');
+        words.append(...card.childNodes);
+        const v = el('video');
+        v.controls = true;
+        v.playsInline = true;
+        v.preload = 'none';
+        v.poster = n.video.poster;
+        v.width = n.video.width;
+        v.height = n.video.height;
+        v.setAttribute('aria-label', n.video.label);
+        v.src = n.video.src;
+        const fig = el('figure', 'news-video');
+        fig.append(v);
+        if (n.video.caption) fig.append(el('figcaption', '', n.video.caption));
+        card.classList.add('has-video');
+        card.append(words, fig);
+      }
       if (n.photos && n.photos.length) {
         card.classList.add('has-photos');
         const row = el('div', 'news-photos');
