@@ -10,6 +10,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Exo+2:wght@200;300&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="images/favicon-64.png">
   <link rel="stylesheet" href="css/style.css?v=25">
+  <style>/* A see-through navy band behind the title and its orange line, which fades out below them, as on the Activities page. The earlier banner photo is images/contact-laser.jpg */
+    .photo-top { --f: clamp(2.3rem, 4.4vw, 3.3rem); --full: calc(44px + 1.6 * var(--f)); }
+    .photo-top .wall-text { position: absolute; z-index: 3; inset: 0 0 auto; }
+    .photo-top .wall::after { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--full) + 54px); z-index: 2; pointer-events: none;
+      background: linear-gradient(180deg, rgba(20,30,54,0.87) 0, rgba(20,30,54,0.85) var(--full), rgba(20,30,54,0.44) calc(var(--full) + 24px), transparent 100%); }
+    @media (max-width: 760px) {
+      .photo-top { --full: calc(28px + 1.6 * var(--f)); --y: 34%; }
+      .photo-top .wall-text { padding-top: 18px; } .photo-top .wall img.p0:first-child { --t: 0px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -68,12 +78,12 @@
 </header>
 
 <main>
-  <section class="page-hero page-hero-dark page-hero-wall soft calm">
+  <section class="page-hero page-hero-dark page-hero-wall soft calm photo-top">
     <div class="container wall-text">
       <h1>Contact us</h1>
     </div>
-    <div class="wall" style="--row: clamp(180px, 21vw, 420px); --phone-row: 56vw">
-      <img class="r0 c0 p0" style="--s:120;--ps:6;--po:1;object-position:50% 25%" src="images/contact-laser.jpg" width="2000" height="1250" alt="A camera and laser equipment on an optical table in the laboratory.">
+    <div class="wall" style="--row: clamp(300px, 36vw, 640px); --phone-row: 74vw">
+      <img class="r0 c0 p0" style="--s:120;--ps:6;--po:1;object-position:0% 48%" src="images/contact-building.jpg" width="1600" height="1200" alt="The Center for Aerospace Research building, with the Center's sign on the wall.">
     </div>
   </section>
 
