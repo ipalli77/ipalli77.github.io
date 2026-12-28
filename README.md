@@ -15,7 +15,7 @@ Open `index.html` in a browser, or serve the folder with any static server:
     facilities.html     Labs and equipment
     teaching.html       Courses · Student opportunities · Senior design (#courses #opportunities #capstone)
     activities.html     Outreach · News · Events · Student orgs       (#outreach #news #events #orgs)
-    contact.html        Contact form placeholder, address, map placeholder
+    contact.html        Email button, address, Google map of LAMAR East
     css/style.css       All styling; colors and fonts are CSS variables at the top of the file
     css/oer.css         Style of the course pages in oer/, on top of style.css
     oer/                Open Course Materials, linked from the Teaching page. Built by
