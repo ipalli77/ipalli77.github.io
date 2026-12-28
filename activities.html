@@ -18,10 +18,7 @@
     @media (max-width: 760px) { .photo-top .wall { grid-template-rows: 82vw; }
       .photo-top .wall-text { padding-top: 18px; } .photo-top .wall img.p0:first-child { --t: 0px; }
       .photo-top .wall::after { background: radial-gradient(ellipse 100% 34% at 20% 0%, rgba(8,13,26,0.74) 0%, rgba(8,13,26,0.6) 35%, rgba(8,13,26,0.24) 70%, transparent 100%); } }
-    .bbq { display: grid; grid-template-columns: 5fr 6fr; gap: 32px; align-items: center; margin-bottom: 24px; }
-    .bbq img { width: 100%; height: auto; border-radius: 8px; }
-    .bbq h3 { font-size: 1.5rem; }
-    @media (max-width: 760px) { .bbq { grid-template-columns: 1fr; gap: 16px; } }</style>
+    .card-media.whole { object-fit: contain; }</style>
 </head>
 <body>
 
@@ -109,11 +106,8 @@
           <figcaption>Presentation in the hallway</figcaption>
         </figure>
       </div>
-      <div class="card bbq">
-        <img src="images/activities-bbq.jpg" width="1122" height="1200" loading="lazy" alt="A person cooks food on a smoking grill outdoors.">
-        <div><h3>Biweekly BBQ</h3><p>The Center holds a barbecue at the propulsion lab every two weeks.</p></div>
-      </div>
-      <div class="grid grid-2">
+      <div class="grid grid-3">
+        <div class="card"><img class="card-media whole" src="images/activities-bbq.jpg" width="1122" height="1200" loading="lazy" alt="A person cooks food on a smoking grill outdoors."><h3>Biweekly BBQ</h3><p>The Center holds a barbecue at the propulsion lab every two weeks.</p></div>
         <div class="card"><div class="card-media">Photo</div><h3>[K‑12 STEM program]</h3><p class="placeholder">[Summer camps, school visits, rocketry or drone workshops for local students.]</p></div>
         <div class="card"><div class="card-media">Photo</div><h3>[Teacher professional development]</h3><p class="placeholder">[Workshops and curriculum resources for area teachers.]</p></div>
       </div>
