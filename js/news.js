@@ -8,6 +8,7 @@
      text     one or two sentences
      photos   optional: one or more photos, shown under the text on the Activities page.
               Each has src (the file), width and height (in pixels) and alt (a short description).
+              A caption under the photo is optional.
 */
 const NEWS = [
   {
@@ -16,8 +17,8 @@ const NEWS = [
     title: "Student presentations at the APS DFD Conference",
     text: "Graduate and undergraduate students presented their research at the APS DFD 2026 meeting in Orlando, FL.",
     photos: [
-      { src: "images/news-aps-dfd-2026-1.jpg", width: 1400, height: 1050, alt: "A student at a podium presents results on nozzle shapes to an audience." },
-      { src: "images/news-aps-dfd-2026-2.jpg", width: 1400, height: 1050, alt: "A student at a podium points to a slide with velocity contours." }
+      { src: "images/news-aps-dfd-2026-1.jpg", width: 1400, height: 1050, alt: "Daniel Morales presents results on nozzle shapes to an audience.", caption: "Daniel Morales" },
+      { src: "images/news-aps-dfd-2026-2.jpg", width: 1400, height: 1050, alt: "Josiah Mendoza points to a slide with velocity contours.", caption: "Josiah Mendoza" }
     ]
   },
   {
@@ -79,7 +80,10 @@ const NEWS = [
           img.alt = p.alt || '';
           img.src = p.src;
           a.append(img);
-          row.append(a);
+          const fig = el('figure');
+          fig.append(a);
+          if (p.caption) fig.append(el('figcaption', '', p.caption));
+          row.append(fig);
         });
         card.append(row);
       }
