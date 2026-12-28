@@ -73,6 +73,23 @@ main p a, main li a, main td a { text-decoration: underline; text-decoration-thi
   .course-site-nav li { flex: none; }
 }
 
+/* Course bar in navy. Delete this block and run tools/build_oer.py to return to the white bar.
+   Screen only, so that the title stays dark on a printed page. */
+@media screen {
+  .site-head { background: var(--navy); border-bottom-color: var(--navy); }
+  .course-crumbs { color: rgba(255,255,255,0.65); }
+  .course-crumbs a { color: #b9d4ec; }
+  .course-crumbs a:hover, .brand-title { color: #fff; }
+  .brand-title:hover { color: #b9d4ec; }
+  .course-site-nav a { color: rgba(255,255,255,0.9); }
+  .course-site-nav a:hover { background: rgba(255,255,255,0.14); color: #fff; }
+  .course-site-nav a[aria-current] { background: #fff; color: var(--navy); }
+  .course-site-nav a.nav-pdf { background: transparent; border-color: rgba(255,255,255,0.55); color: #fff; }
+  .course-site-nav a.nav-pdf:hover { background: #fff; border-color: #fff; color: var(--navy); }
+  .site-head :focus-visible { outline-color: #fff; }
+  .course-site-nav ul { scrollbar-color: rgba(255,255,255,0.4) transparent; }
+}
+
 /* --------------------------------------------------------------------------
    Layout and chapter menu
    -------------------------------------------------------------------------- */
