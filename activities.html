@@ -18,12 +18,10 @@
     @media (max-width: 760px) { .photo-top .wall { grid-template-rows: 82vw; }
       .photo-top .wall-text { padding-top: 18px; } .photo-top .wall img.p0:first-child { --t: 0px; }
       .photo-top .wall::after { background: radial-gradient(ellipse 100% 34% at 20% 0%, rgba(8,13,26,0.74) 0%, rgba(8,13,26,0.6) 35%, rgba(8,13,26,0.24) 70%, transparent 100%); } }
-    /* BBQ collage: photos of equal size that blend into each other */
-    .bbq-wall { --b: 28px; --row: clamp(150px, 19vw, 232px); grid-column: 1 / -1; border-radius: var(--radius); }
-    @media (min-width: 761px) { .bbq-wall { grid-template-rows: calc(var(--row) + var(--b)) var(--row); } .bbq-wall img.top { --t: 0px; } }
-    @media (max-width: 760px) { .bbq-wall { --b: 14px; --phone-row: 28vw; grid-template-rows: calc(28vw + 14px); } .bbq-wall img.ptop { --t: 0px; }
-      #outreach .bbq-wall { order: 1; } #outreach .card + .card { order: 2; } }
-    .card-media.whole { object-fit: contain; }</style>
+    /* BBQ: one row of photos that blend into each other, two rows on a phone */
+    .bbq-wall { --b: 28px; --row: clamp(140px, 18vw, 218px); margin: 16px 0 40px; border-radius: var(--radius); }
+    @media (min-width: 761px) { .bbq-wall img { --t: 0px; } }
+    @media (max-width: 760px) { .bbq-wall { --b: 14px; --phone-row: 30vw; grid-template-rows: 38vw; } .bbq-wall img.ptop { --t: 0px; } }</style>
 </head>
 <body>
 
@@ -111,18 +109,17 @@
           <figcaption>Presentation in the hallway</figcaption>
         </figure>
       </div>
-      <div class="grid grid-3">
-        <div class="card"><img class="card-media whole" src="images/activities-bbq.jpg" width="1122" height="1200" loading="lazy" alt="A person cooks food on a smoking grill outdoors."><h3>Biweekly BBQ</h3><p>The Center holds a barbecue at the propulsion lab every two weeks.</p></div>
+      <h3>Biweekly BBQ</h3>
+      <p>The Center holds a barbecue at the propulsion lab every two weeks.</p>
+      <div class="wall bbq-wall">
+        <img class="c0 p0 ptop" style="--s:22;--ps:2;object-position:15% 50%" src="images/activities-bbq.jpg" width="1122" height="1200" loading="lazy" alt="A person cooks food on a smoking grill outdoors.">
+        <img class="ptop" style="--s:33;--ps:4" src="images/bbq-line.jpg" width="1100" height="734" loading="lazy" alt="People wait in line and serve themselves at an outdoor food table.">
+        <img class="p0" style="--s:33;--ps:3" src="images/bbq-plates.jpg" width="1100" height="733" loading="lazy" alt="A person hands food to another across the table.">
+        <img style="--s:32;--ps:3" src="images/bbq-table.jpg" width="1100" height="730" loading="lazy" alt="People eat together at a long table under a canopy.">
+      </div>
+      <div class="grid grid-2">
         <div class="card"><div class="card-media">Photo</div><h3>[K‑12 STEM program]</h3><p class="placeholder">[Summer camps, school visits, rocketry or drone workshops for local students.]</p></div>
         <div class="card"><div class="card-media">Photo</div><h3>[Teacher professional development]</h3><p class="placeholder">[Workshops and curriculum resources for area teachers.]</p></div>
-        <div class="wall bbq-wall">
-          <img class="top c0 p0 ptop" style="--s:40;--ps:3;--po:1" src="images/bbq-group.jpg" width="1100" height="733" loading="lazy" alt="People talk beside a food table under a canopy.">
-          <img class="top ptop" style="--s:40;--ps:3;--po:2" src="images/bbq-line.jpg" width="1100" height="734" loading="lazy" alt="People wait in line and serve themselves at an outdoor food table.">
-          <img class="top" style="--s:40;--ps:3;--po:4" src="images/bbq-serving.jpg" width="1100" height="734" loading="lazy" alt="A person serves food to others across a table outdoors.">
-          <img class="c0 p0" style="--s:40;--ps:3;--po:3" src="images/bbq-plates.jpg" width="1100" height="733" loading="lazy" alt="A person hands food to another across the table.">
-          <img class="p0" style="--s:40;--ps:3;--po:5" src="images/bbq-setup.jpg" width="1100" height="733" loading="lazy" alt="Four people stand near a food table beside a brick building.">
-          <img style="--s:40;--ps:3;--po:6" src="images/bbq-table.jpg" width="1100" height="730" loading="lazy" alt="People eat together at a long table under a canopy.">
-        </div>
       </div>
     </div>
   </section>
