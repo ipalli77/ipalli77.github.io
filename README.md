@@ -57,6 +57,9 @@ After running `tools/build_oer.py`, commit and push both repositories.
   and footer from `teaching.html` and the course pages from
   `UTRGV_Work/Teaching & Accreditation/OER/mece3320-oer`. Another folder can be given
   as an argument.
+- The ABET portal is a separate app on Render, linked from the Teaching menu and page. It shows a
+  copy of this header and menu, kept in `abet_platform/templates/center_header.html` of the portal's
+  code. Change that file too when the menu changes.
 - Colors: change the `--navy`, `--sky`, `--sand` and `--mist` variables in `css/style.css`.
 - Fonts load from Google Fonts (Inter and Source Serif 4) with system fallbacks.
 
