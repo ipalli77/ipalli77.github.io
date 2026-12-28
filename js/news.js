@@ -6,15 +6,19 @@
      date     the date as it should read on the page
      title    the headline
      text     one or two sentences
-     photo    optional: the photo file, such as "images/news-hexacopter.jpg"
-     alt      a short description of the photo, needed only with a photo
+     photos   optional: one or more photos, shown under the text on the Activities page.
+              Each has src (the file), width and height (in pixels) and alt (a short description).
 */
 const NEWS = [
   {
     id: "aps-dfd-2026",
     date: "November 2026",
     title: "Student presentations at the APS DFD Conference",
-    text: "Graduate and UG students present their research at the conference."
+    text: "Graduate and undergraduate students presented their research at the APS DFD 2026 meeting in Orlando, FL.",
+    photos: [
+      { src: "images/news-aps-dfd-2026-1.jpg", width: 1400, height: 1050, alt: "A student at a podium presents results on nozzle shapes to an audience." },
+      { src: "images/news-aps-dfd-2026-2.jpg", width: 1400, height: 1050, alt: "A student at a podium points to a slide with velocity contours." }
+    ]
   },
   {
     id: "hexacopter-first-flight",
@@ -61,13 +65,24 @@ const NEWS = [
     NEWS.forEach(function (n) {
       const card = el('article', 'card news-card');
       card.id = 'news-' + n.id;
-      if (n.photo) {
-        const img = el('img', 'card-media');
-        img.src = n.photo;
-        img.alt = n.alt || '';
-        card.append(img);
-      }
       card.append(el('span', 'muted news-date', n.date), el('h3', '', n.title), el('p', '', n.text));
+      if (n.photos && n.photos.length) {
+        card.classList.add('has-photos');
+        const row = el('div', 'news-photos');
+        n.photos.forEach(function (p) {
+          const a = el('a');
+          a.href = p.src;
+          const img = el('img');
+          img.loading = 'lazy';
+          img.width = p.width;
+          img.height = p.height;
+          img.alt = p.alt || '';
+          img.src = p.src;
+          a.append(img);
+          row.append(a);
+        });
+        card.append(row);
+      }
       all.append(card);
     });
   }

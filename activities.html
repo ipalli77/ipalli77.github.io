@@ -28,7 +28,11 @@
     /* News cards, drawn by js/news.js */
     @media (min-width: 761px) { .news-card { scroll-margin-top: 150px; } }
     .news-card .news-date { font-size: 0.85rem; }
-    .news-card img.card-media { display: block; width: 100%; height: auto; object-fit: cover; }
+    .news-photos { display: grid; gap: 14px; margin-top: 16px; }
+    .news-photos img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    /* A story with photos is two columns wide, with the photos side by side and other stories next to it */
+    @media (min-width: 1001px) { .news-card.has-photos { grid-column: span 2; grid-row: span 2; } }
+    @media (min-width: 761px) { .news-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     /* BBQ: ten photos that blend into each other, two rows of five, or five rows of two on a phone.
        The shape of the block and the widths follow the photos, so that no one is cropped. */
     .bbq-wall { --b: 28px; aspect-ratio: 1092 / 358; grid-template-rows: 191fr 167fr; margin: 16px 0 40px; border-radius: var(--radius); }
