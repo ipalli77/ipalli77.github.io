@@ -10,7 +10,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Exo+2:wght@200;300&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="images/favicon-64.png">
   <link rel="stylesheet" href="css/style.css?v=25">
-  <style>.bbq { display: grid; grid-template-columns: 5fr 6fr; gap: 32px; align-items: center; margin-bottom: 24px; }
+  <style>/* Trial banner: the photos reach the top edge, with a soft shade behind the title only */
+    .photo-top .wall-text { position: absolute; z-index: 3; inset: 0 0 auto; }
+    .photo-top .wall::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: radial-gradient(ellipse 52% 62% at 14% 0%, rgba(8,13,26,0.74) 0%, rgba(8,13,26,0.6) 35%, rgba(8,13,26,0.24) 70%, transparent 100%); }
+    @media (min-width: 761px) { .photo-top .wall img { --t: 0px; } }
+    @media (max-width: 760px) { .photo-top .wall { grid-template-rows: 82vw; }
+      .photo-top .wall-text { padding-top: 18px; } .photo-top .wall img.p0:first-child { --t: 0px; }
+      .photo-top .wall::after { background: radial-gradient(ellipse 100% 34% at 20% 0%, rgba(8,13,26,0.74) 0%, rgba(8,13,26,0.6) 35%, rgba(8,13,26,0.24) 70%, transparent 100%); } }
+    .bbq { display: grid; grid-template-columns: 5fr 6fr; gap: 32px; align-items: center; margin-bottom: 24px; }
     .bbq img { width: 100%; height: auto; border-radius: 8px; }
     .bbq h3 { font-size: 1.5rem; }
     @media (max-width: 760px) { .bbq { grid-template-columns: 1fr; gap: 16px; } }</style>
@@ -72,14 +80,14 @@
 </header>
 
 <main>
-  <section class="page-hero page-hero-dark page-hero-wall soft calm">
+  <section class="page-hero page-hero-dark page-hero-wall soft calm photo-top">
     <div class="container wall-text">
       <h1>Activities</h1>
     </div>
-    <div class="wall top-shade" style="--row: clamp(200px, 25vw, 500px); --phone-row: 56vw">
-      <img class="r0 c0 p0" style="--s:26;--ps:6;--po:3;object-position:50% 42%" src="images/about-rocket-launch.jpg" width="466" height="826" alt="A group of people raise a rocket on its launch rail in a desert.">
-      <img class="r0 p0 p1" style="--s:50;--ps:6;--po:1;object-position:50% 12%" src="images/activities-tour.jpg" width="1480" height="1080" alt="Visitors listen to two people during a tour of the laboratory.">
-      <img class="r0 p0" style="--s:44;--ps:6;--po:2;object-position:50% 20%" src="images/about-rocket-team.jpg" width="930" height="620" alt="Seven people hold a long rocket in front of an open vehicle.">
+    <div class="wall" style="--row: clamp(300px, 36vw, 640px); --phone-row: 60vw">
+      <img class="r0 c0 p0" style="--s:58;--ps:6;--po:1;object-position:60% 0%" src="images/activities-rocket-team.jpg" width="1060" height="760" alt="Seven people hold a long rocket in front of an open vehicle.">
+      <img class="r0 p0" style="--s:21;--ps:2;--po:2;object-position:50% 60%" src="images/about-rocket-launch.jpg" width="466" height="826" alt="A group of people raise a rocket on its launch rail in a desert.">
+      <img class="r0" style="--s:41;--ps:4;--po:3;object-position:0% 30%" src="images/activities-tour-group.jpg" width="1087" height="1080" alt="Visitors listen to two people during a tour of the laboratory.">
     </div>
   </section>
 
