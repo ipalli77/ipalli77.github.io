@@ -33,6 +33,7 @@ const NEWS = [
     text: "The seed-planting hexacopter drone was flight tested to test flight path, navigation and control.",
     details: [
       { text: "The test flight took place at Dr. Stephen Crown's ranch in Linn, TX." },
+      { text: "The work was performed by undergraduate student researcher Israel Perez." },
       { label: "Mission", text: "Develop a low-cost drone that plants seed at regular intervals on farms and ranchland in the Rio Grande Valley." },
       { label: "Vision", text: "Use drones to find stressed or diseased areas of crops, so that they can be checked on the ground and treated early." }
     ],
