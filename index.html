@@ -118,11 +118,10 @@
             </div>
             <a class="btn btn-primary btn-sm" href="activities.html#news">All news</a>
           </div>
-          <ul class="list">
-            <li class="list-item"><div class="when">November 2026</div><div><h3><a href="#">Student presentations at the APS DFD Conference</a></h3><p>Graduate and UG students present their research at the conference</p></div></li>
-            <li class="list-item"><div class="when">November 2026</div><div><h3><a href="#">First test flight of the hexacopter drone</a></h3><p>The seed-planting hexacopter drone was flight tested to test flight path, navigation and control.</p></div></li>
-            <li class="list-item"><div class="when">October 2026</div><div><h3><a href="#">Student awarded SpaceX graduate internship</a></h3><p>Ms. Vernice Casiano is awarded a graduate internship at SpaceX, Starbase, TX.</p></div></li>
-          </ul>
+          <!-- The stories come from js/news.js, which the Activities page also uses -->
+          <ul class="list" id="news-latest"></ul>
+          <script src="js/news.js"></script>
+          <noscript><p>The news is listed on this page when JavaScript is turned on.</p></noscript>
         </div>
         <aside class="aside">
           <h4>Upcoming events</h4>

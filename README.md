@@ -14,7 +14,7 @@ Open `index.html` in a browser, or serve the folder with any static server:
     publications.html   Publications by year
     facilities.html     Labs and equipment
     teaching.html       Courses · Student opportunities · Senior design (#courses #opportunities #capstone)
-    activities.html     News · Events · Outreach · Student orgs       (#news #events #outreach #orgs)
+    activities.html     Outreach · News · Events · Student orgs       (#outreach #news #events #orgs)
     contact.html        Contact form placeholder, address, map placeholder
     css/style.css       All styling; colors and fonts are CSS variables at the top of the file
     css/oer.css         Style of the course pages in oer/, on top of style.css
@@ -22,6 +22,7 @@ Open `index.html` in a browser, or serve the folder with any static server:
                         tools/build_oer.py, so do not edit the files in this folder
     tools/build_oer.py  Builds oer/ from the OER folder, which it only reads
     js/main.js          Mobile menu, dropdown toggles, current-page highlighting
+    js/news.js          The news stories, shown on both the home page and the Activities page
     images/             logo-full.png (3730px, from Aero_logo1.psd), logo-1024.png (hero),
                         logo-256.png (header/footer), favicon-64.png (browser tab)
 
@@ -44,6 +45,8 @@ After running `tools/build_oer.py`, commit and push both repositories.
 - Text in square brackets, e.g. `[Building, Room]`, is a placeholder to replace.
   UTRGV details, the director, the mission/vision text and the UCLA/FSU/AFOSR
   partnership are filled in from the existing faculty.utrgv.edu Center page.
+- News: add a story at the top of the list in `js/news.js`. The home page shows the first
+  three stories and the Activities page shows all of them. A photo is optional.
 - To regenerate the logo sizes from a new PSD:
   `sips -s format png Aero_logo1.psd --out images/logo-full.png` then
   `sips -Z 256 images/logo-full.png --out images/logo-256.png` (and 1024, 64).

@@ -25,6 +25,10 @@
       .photo-top .wall-text { padding-top: 18px; } .photo-top .wall img.p0:first-child { --t: 24px; }
       .photo-top .wall::after { height: calc(var(--full) + 40px); }
     }
+    /* News cards, drawn by js/news.js */
+    @media (min-width: 761px) { .news-card { scroll-margin-top: 150px; } }
+    .news-card .news-date { font-size: 0.85rem; }
+    .news-card img.card-media { display: block; width: 100%; height: auto; object-fit: cover; }
     /* BBQ: ten photos that blend into each other, two rows of five, or five rows of two on a phone.
        The shape of the block and the widths follow the photos, so that no one is cropped. */
     .bbq-wall { --b: 28px; aspect-ratio: 1092 / 358; grid-template-rows: 191fr 167fr; margin: 16px 0 40px; border-radius: var(--radius); }
@@ -151,11 +155,10 @@
   <section class="section section-alt" id="news">
     <div class="container">
       <div class="section-head"><div><span class="eyebrow">News</span><h2>News &amp; announcements</h2></div></div>
-      <div class="grid grid-3">
-        <a class="card" href="#"><div class="card-media">News image</div><span class="muted" style="font-size:.85rem">[Month DD, YYYY]</span><h3>[News headline placeholder]</h3><p class="placeholder">[Short summary of the story.]</p></a>
-        <a class="card" href="#"><div class="card-media">News image</div><span class="muted" style="font-size:.85rem">[Month DD, YYYY]</span><h3>[News headline placeholder]</h3><p class="placeholder">[Short summary of the story.]</p></a>
-        <a class="card" href="#"><div class="card-media">News image</div><span class="muted" style="font-size:.85rem">[Month DD, YYYY]</span><h3>[News headline placeholder]</h3><p class="placeholder">[Short summary of the story.]</p></a>
-      </div>
+      <!-- The stories come from js/news.js, which the home page also uses -->
+      <div class="grid grid-3" id="news-all"></div>
+      <script src="js/news.js"></script>
+      <noscript><p>The news is listed on this page when JavaScript is turned on.</p></noscript>
     </div>
   </section>
 
