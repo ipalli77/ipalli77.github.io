@@ -59,8 +59,8 @@ After running `tools/build_oer.py`, commit and push both repositories.
 
 ## Dark hero and dark page headers (hybrid theme)
 
-The home hero and the Research, Facilities and Teaching page headers are dark, image-led
-sections; every other page stays light. The Teaching header uses `page-hero-split`, which
+The home hero and all page headers are dark, image-led sections. Research, Publications and
+Facilities share one collage. The earlier Facilities photo is kept as `images/facilities-tour.jpg`. The Teaching header uses `page-hero-split`, which
 places three photos (`split-photos`, the first one large) on the right side and the text on the left. To add a photo, put it in `images/`, add the
 `has-photo` class and set two properties on the section. The path is relative to
 `css/style.css`, and `--hero-pos` sets the part of the photo that stays in view:
