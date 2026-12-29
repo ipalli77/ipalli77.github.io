@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Exo+2:wght@200;300&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="images/favicon-64.png">
-  <link rel="stylesheet" href="css/style.css?v=26">
+  <link rel="stylesheet" href="css/style.css?v=27">
 </head>
 <body>
 
@@ -195,14 +195,18 @@
   <section class="section section-alt" id="partners">
     <div class="container">
       <div class="section-head"><div><h2>Partners and sponsors</h2></div></div>
-      <div class="grid grid-3">
-        <div class="card partner"><h3 class="partner-name">Air Force Office of Scientific Research</h3><span class="tag">Sponsor</span><p>AFOSR funds the Center, including its research on flow control with porous surface textures.</p></div>
-        <div class="card partner"><h3 class="partner-name">Air Force Research Laboratory</h3><span class="tag">Sponsor and partner</span><p>AFRL has funded research on flow control with small rotating cylinders. Students have done summer internships at Wright-Patterson Air Force Base.</p></div>
-        <div class="card partner"><h3 class="partner-name">Naval Surface Warfare Center, Carderock</h3><span class="tag">Internships</span><p>Students have done summer internships at the Carderock Division in Maryland.</p></div>
-        <div class="card partner"><h3 class="partner-name">University of California,<br>Los Angeles</h3><span class="tag">Collaborating university</span><p>UCLA is part of the Center's AFOSR grant. UCLA and the Center work together on data-driven methods for unsteady flows.</p></div>
-        <div class="card partner"><h3 class="partner-name">Florida State University</h3><span class="tag">Collaborating university</span><p>Florida State University is part of the Center's AFOSR grant. The two universities work together on data-driven methods for unsteady flows.</p></div>
-        <div class="card partner"><h3 class="partner-name">UTRGV School of Medicine</h3><span class="tag">Partner</span><p>The School of Medicine and the Center study blood flow in cerebral aneurysms.</p></div>
-      </div>
+      <!-- To show a logo, put the file in images/ and replace the <b> element with:
+           <img src="images/partner-NAME.svg" alt=""> and keep the <span> with the full name -->
+      <ul class="partner-row">
+        <li><b>AFOSR</b><span>Air Force Office of Scientific Research</span></li>
+        <li><b>AFRL</b><span>Air Force Research Laboratory</span></li>
+        <li><b>ONR</b><span>Office of Naval Research</span></li>
+        <li><b>NSF</b><span>National Science Foundation</span></li>
+        <li><b>NSWC</b><span>Naval Surface Warfare Center, Carderock Division</span></li>
+        <li><b>UCLA</b><span>University of California, Los Angeles</span></li>
+        <li><b>FSU</b><span>Florida State University</span></li>
+        <li><b>UTRGV</b><span>School of Medicine</span></li>
+      </ul>
     </div>
   </section>
 
