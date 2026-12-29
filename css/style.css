@@ -812,19 +812,20 @@ img.card-media { display: block; width: 100%; height: auto; object-fit: cover; }
 .partner-row li { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 20px; border-left: 1px solid var(--line); }
 .partner-row li:nth-child(4n+1) { border-left: 0; }
 .partner-row b {
-  font-family: var(--font-head); font-weight: 600; font-size: 2.7rem; line-height: 1.15; letter-spacing: 0.01em;
+  font-family: var(--font-head); font-weight: 600; font-size: 1.5rem; line-height: 1.2; letter-spacing: 0.01em;
+  font-variation-settings: "opsz" 17; /* the letter shapes of the Center's name in the menu bar */
   color: var(--navy); background: linear-gradient(115deg, var(--navy) 10%, #2a6f7c 62%, #4fa3ad 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
-.partner-row b::after { content: ""; display: block; width: 34px; height: 3px; margin: 10px auto 12px; border-radius: 2px; background: var(--sand); transition: width 0.25s ease; }
-.partner-row li:hover b::after { width: 72px; }
+.partner-row b::after { content: ""; display: block; width: 28px; height: 2px; margin: 8px auto 10px; border-radius: 2px; background: var(--sand); transition: width 0.25s ease; }
+.partner-row li:hover b::after { width: 56px; }
 .partner-row img { height: 64px; max-width: 170px; object-fit: contain; margin-bottom: 14px; }
 .partner-row span { font-size: 0.95rem; line-height: 1.45; color: var(--ink); max-width: 21ch; text-wrap: balance; }
 @media (max-width: 960px) {
   .partner-row { grid-template-columns: repeat(2, 1fr); gap: 34px 0; }
   .partner-row li:nth-child(odd) { border-left: 0; }
 }
-@media (max-width: 480px) { .partner-row li { padding: 4px 10px; } .partner-row b { font-size: 2.1rem; } .partner-row span { font-size: 0.88rem; } }
+@media (max-width: 480px) { .partner-row li { padding: 4px 10px; } .partner-row b { font-size: 1.35rem; } .partner-row span { font-size: 0.88rem; } }
 @media (prefers-reduced-motion: reduce) { .partner-row b::after { transition: none; } }
 
 /* Banner headings with the same letter shapes as the Center's name in the menu bar.
